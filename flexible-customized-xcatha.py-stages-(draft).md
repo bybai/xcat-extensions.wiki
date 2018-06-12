@@ -2,9 +2,9 @@ Based on CORAL specific case https://github.ibm.com/vhu/c910env/issues/275
 
 They have xCAT MN well configured database, admin also configured shared data directory. 
 
-we can let xcatha.py "setup|activate|deactivate" become more flexible for all HA solution including CORAL case. 
+We can let xcatha.py "setup|activate|deactivate" become more flexible for all HA solution including CORAL case. 
 
-All stages become customized.Use yaml file HA.yaml to contain all customized data.  If user do not use HA.yaml, xcatha.py will use input parameters and default configuration as current usage. If user use HA.yaml,  all customized data will overwrite the default configuration. 
+All stages become customized.Use yaml file HA.yaml to contain all customized data.If user do not use HA.yaml, xcatha.py will use input parameters and default configuration as current usage. If user use HA.yaml, all customized data will overwrite the default configuration. 
 
 Take the following HA.yaml as an example:
 ```
