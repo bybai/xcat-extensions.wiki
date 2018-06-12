@@ -57,6 +57,7 @@ configure_VIP: no
 configure_hostname: no
 switch_database: no
 install_xcat:no
+xCAT_version:2.14.1
 manage_service:yes
 
 DBtype: sqlite|mariadb|postgresql
