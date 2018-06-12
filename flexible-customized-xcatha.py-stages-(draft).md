@@ -49,7 +49,7 @@ Activate this NODE as xCAT primary MN:
 2018-06-07 04:00:08,512 - DEBUG - makedhcp -a 
 ```
 
-2. The total HA.yaml content format is as following.
+2. The total HA.yaml content format is as following, setup|activate|deactivate process can depend on the following configuration to customize the specific stages. 
 
 ```
 configure_share_data: no
@@ -63,11 +63,9 @@ DBtype: sqlite|mariadb|postgresql
 VIP:10.5.106.5
 VIP_NIC:eth0:0
 hostname:bybc0605
-xCAT_url: https://raw.githubusercontent.com/xcat2/xcat-core/master/xCAT-server/share/xcat/tools/go-xcat
-go_xcat_command: "/tmp/go-xcat --yes install"
-share_data_directory: /HA
 
-shared_fs:
+share_data_directory: /HA
+xcat_data_in_share_data:
     - /install
     - /etc/xcat
     - /root/.xcat
