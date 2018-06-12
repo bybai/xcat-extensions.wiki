@@ -4,7 +4,7 @@ They have xCAT MN well configured database, admin also configured shared data di
 
 We can let xcatha.py "setup|activate|deactivate" become more flexible for all HA solution including CORAL case. 
 
-All stages become customized.Use yaml file HA.yaml to contain all customized data.If user do not use HA.yaml, xcatha.py will use input parameters and default configuration as current usage. If user use HA.yaml, all customized data will overwrite the default configuration. 
+All stages become customized.Use yaml file `HA.yaml` to contain all customized data.If user do not use `HA.yaml`, `xcatha.py` will use input parameters and default configuration as current usage. If user use `HA.yaml`, all customized data will overwrite the default configuration. 
 
 Take the following HA.yaml as an example:
 ```
@@ -49,7 +49,7 @@ Activate this NODE as xCAT primary MN:
 2018-06-07 04:00:08,512 - DEBUG - makedhcp -a 
 ```
 
-2. The total HA.yaml content format is as following, setup|activate|deactivate process can depend on the following configuration to customize the specific stages. 
+2. The total HA.yaml content format is as following, "setup|activate|deactivate" process can depend on the following configuration to customize the specific stages. In `xcat_data_in_share_data` section, if user have configured some share data directory, the directory should be mark: ignore. If the directory need to be copied and configured by `xcatha.py`, it should be mark: configure
 
 ```
 configure_share_data: no
@@ -66,11 +66,11 @@ hostname:bybc0605
 
 share_data_directory: /HA
 xcat_data_in_share_data:
-    - /install
-    - /etc/xcat
-    - /root/.xcat
-    - /var/lib/pgsql
-    - /tftpboot
+   /install : ignore 
+   /etc/xcat : configure
+   /root/.xcat: ignore
+   /var/lib/pgsql: ignore
+   /tftpboot: configure
 
 service_list:
    - postgresql
